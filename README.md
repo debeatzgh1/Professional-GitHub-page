@@ -27,7 +27,7 @@
         <!-- Embedded Frame Target Node -->
         <iframe 
             src="https://debeatzgh1.github.io/Home-/" 
-            style="width: 70%; height: 90%; border: none; opacity: 0; transition: opacity 0.3s ease;" 
+            style="width: 70%; height: 70%; border: none; opacity: 0; transition: opacity 0.3s ease;" 
             allow="geolocation; microphone; camera; midi; encrypted-media;"
             sandbox="allow-forms allow-modals allow-popups allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
             onload="document.getElementById('dbz-embed-loader').style.display='none'; this.style.opacity='1';">
@@ -129,7 +129,7 @@
         #hub-launcher {
             position: fixed;
             bottom: 25px;
-            right: 25px;
+            left: 25px;
             background: var(--glass-dark);
             color: #fff;
             padding: 12px 22px;
