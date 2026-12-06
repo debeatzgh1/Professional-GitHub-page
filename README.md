@@ -83,8 +83,8 @@
         .shake { animation: bell-shake 0.6s ease-in-out; }
 
         #gist-notifier {
-            width: 40px;
-            height: 40px;
+            width: 30px;
+            height: 30px;
             background: var(--glass-dark);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 50%;
@@ -170,7 +170,7 @@
             justify-content: center;
             align-items: center;
         }
-        .modal-container { width: 95%; max-width: 900px; height: 85vh; background: #0d1117; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #30363d;}
+        .modal-container { width: 95%; max-width: 900px; height: 90vh; background: #0d1117; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #30363d;}
         iframe { width: 100%; flex-grow: 1; border: none; }
     </style>
 </head>
@@ -195,7 +195,7 @@
     <div id="gist-overlay">
         <div class="modal-container">
             <div class="modal-header" style="padding:15px 25px; color:#8b949e; display:flex; justify-content:space-between; background:#161b22; font-size: 11px; font-weight: bold; border-bottom: 1px solid #30363d;">
-                <span><i class="fab fa-github"></i> GIST_DISCUSSION_PORTAL & FAQS</span>
+                <span><i class="fab fa-github"></i> PORTAL & FAQS</span>
                 <button onclick="closeGist()" style="color:white; background:none; border:none; cursor:pointer; font-size:22px;">&times;</button>
             </div>
             <iframe id="gist-frame"></iframe>
@@ -261,7 +261,7 @@
 
         function restoreFloatingButton() {
             // FIXED: Removed the accidental copy-paste HTML block and targeted the correct portfolio path
-            document.getElementById('gist-frame').src = "https://debeatzgh1.github.io/Home-/";
+            document.getElementById('gist-frame').src = "https://debeatzgh1.github.io/debeatzgh/";
             document.getElementById('gist-overlay').style.display = 'flex';
         }
 
