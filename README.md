@@ -182,8 +182,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Explore the DeBeatz workspace, updates, tools, and resources.">
-  <title>DeBeatz | Workspace</title>
+  <meta name="description" content="Explore the workspace, updates, tools, and resources.">
+  <title>links | Workspace</title>
 
   <style>
     :root {
@@ -331,7 +331,7 @@
     .workspace-frame {
       display: block;
       width: 100%;
-      height: 100%;
+      height: 90%;
       border: 0;
       background: #fff;
     }
