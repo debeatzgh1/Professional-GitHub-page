@@ -590,7 +590,7 @@
     <a class="nav-link" href="https://debeatzgh1.github.io/posts/" target="_blank" rel="noopener noreferrer">
       <span class="nav-icon" aria-hidden="true">📌</span> Feed
     </a>
-    <a class="nav-link" href="https://msha.ke/debeatzgh" target="_blank" rel="noopener noreferrer">
+    <a class="nav-link" href="https://debeatzgh1.github.io/-/" target="_blank" rel="noopener noreferrer">
       <span class="nav-icon" aria-hidden="true">💡</span> Ideas
     </a>
     <button class="nav-button" type="button" data-open-modal="portfolio">
@@ -644,7 +644,7 @@
         },
         faq: {
           title: "Portal & FAQs",
-          url: "https://mailchi.mp/dda1a453c7bd/ai-decoder"
+          url: "https://debeatzgh1.github.io/ai-chat/"
         }
       };
 
