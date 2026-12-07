@@ -1,591 +1,513 @@
-<style>
-  /* 🌟 Floating Button Animation */
-  @keyframes fadeSlideUp {
-    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
-    100% { opacity: 1; transform: translateX(-50%) translateY(0); }
-  }
-
-  .floating-btn-group {
-    animation: fadeSlideUp 0.6s ease-out;
-  }
-
-  .floating-btn-group a:hover {
-    transform: scale(1.05);
-    transition: transform 0.3s ease;
-  }
-
-  /* 🌟 Iframe Modal */
-  #iframe-modal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 105%;
-    height: 65%;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(4px);
-  }
-
-  .modal-content {
-    position: relative;
-    margin: 2% auto;
-    background: #fff;
-    border-radius: 16px;
-    width: 95%;
-    height: 90%;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    overflow: hidden;
-    animation: fadeIn 0.3s ease;
-  }
-
-  #modal-iframe {
-    width: 100%;
-    height: 105%;
-    border: none;
-  }
-
-  .close-btn {
-    position: absolute;
-    top: 10px;
-    right: 18px;
-    font-size: 30px;
-    color: #333;
-    cursor: pointer;
-    transition: color 0.2s;
-    z-index: 10;
-  }
-
-  .close-btn:hover {
-    color: #e11d48;
-  }
-
-  @keyframes fadeIn {
-    from {opacity: 0; transform: translateY(-10px);}
-    to {opacity: 1; transform: translateY(0);}
-  }
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  // 🔹 Create Floating Button Group
-  const btnGroup = document.createElement("div");
-  btnGroup.className = "floating-btn-group";
-  Object.assign(btnGroup.style, {
-    position: "fixed",
-    top: "50px",
-    left: "20%",
-    transform: "translateX(-50%)",
-    display: "flex",
-    gap: "10px",
-    zIndex: "9999",
-    background: "rgba(0,0,0,0.1)",
-    padding: "6px 10px",
-    borderRadius: "10px",
-    boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-    opacity: "0",
-    animation: "fadeSlideUp 0.6s ease-out forwards"
-  });
-
-  // -------------------------------------------------------
-  // ✅ BUTTONS INCLUDING NEW “IDEAS” BUTTON
-  // -------------------------------------------------------
-  const buttons = [
-    {
-      text: "🎧",
-      bg: "#1e90ff",
-      url: "https://debeatzgh1.github.io/E-Hub-/"
-    },
-    {
-      text: "📌 Feed",
-      bg: "#16a34a",
-      url: "https://debeatzgh1.github.io/posts/"
-    },
-    {
-      text: "💡 ",
-      bg: "#c026d3",
-      url: "https://msha.ke/debeatzgh"
-    }
-  ];
-
-  // 🔹 Create Iframe Modal
-  const modal = document.createElement("div");
-  modal.id = "iframe-modal";
-  modal.innerHTML = `
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <iframe id="modal-iframe" src="" loading="lazy"></iframe>
-    </div>
-  `;
-  document.body.appendChild(modal);
-
-  // 🔹 Add Buttons to Page
-  buttons.forEach(function (btn) {
-    const a = document.createElement("a");
-    a.href = "#";
-    a.innerText = btn.text;
-    Object.assign(a.style, {
-      background: btn.bg,
-      color: "#fff",
-      padding: "8px 14px",
-      borderRadius: "20px",
-      textDecoration: "none",
-      fontSize: "13px",
-      fontWeight: "600",
-      whiteSpace: "nowrap",
-      boxShadow: "0 2px 6px rgba(0, 0, 0, 0.2)",
-      transition: "opacity 0.3s ease, transform 0.3s ease"
-    });
-
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      document.getElementById("modal-iframe").src = btn.url;
-      document.getElementById("iframe-modal").style.display = "block";
-    });
-
-    btnGroup.appendChild(a);
-  });
-
-  document.body.appendChild(btnGroup);
-
-  // 🔹 Close Modal
-  document.addEventListener("click", function (e) {
-    if (e.target.classList.contains("close-btn") || e.target.id === "iframe-modal") {
-      modal.style.display = "none";
-      document.getElementById("modal-iframe").src = "";
-    }
-  });
-
-  // 🔹 Auto-open external ads in new tab safely
-  document.getElementById("modal-iframe").addEventListener("load", function () {
-    try {
-      const links = this.contentDocument.querySelectorAll("a");
-      links.forEach(link => {
-        if (!link.href.includes("debeatzgh.wordpress.com")) {
-          link.setAttribute("target", "_blank");
-          link.setAttribute("rel", "noopener");
-        }
-      });
-    } catch (err) {
-      console.warn("External site - cannot rewrite links");
-    }
-  });
-
-});
-</script>
-
-<style>
-  @keyframes fadeSlideUp {
-    0% { opacity: 0; transform: translateY(20px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes heartbeat {
-    0% { transform: scale(1); }
-    25% { transform: scale(1.05); }
-    50% { transform: scale(1); }
-    75% { transform: scale(1.05); }
-    100% { transform: scale(1); }
-  }
-
-  #iframe-modal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 115%;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(4px);
-  }
-
-  .modal-content {
-    position: relative;
-    margin: 2% auto;
-    background: #fff;
-    border-radius: 16px;
-    width: 95%;
-    height: 90%;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    overflow: hidden;
-    animation: fadeSlideUp 0.3s ease;
-  }
-
-  #modal-iframe {
-    width: 100%;
-    height: 105%;
-    border: none;
-  }
-
-  .close-btn {
-    position: absolute;
-    top: 10px;
-    right: 18px;
-    font-size: 30px;
-    color: #333;
-    cursor: pointer;
-    transition: color 0.2s;
-    z-index: 10;
-  }
-  .close-btn:hover { color: #e11d48; }
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-  // Floating Button Container
-  const btnGroup = document.createElement("div");
-  btnGroup.className = "floating-btn-group";
-  Object.assign(btnGroup.style, {
-    position: "fixed",
-    bottom: "70px",   // 🔥 moved up from 20px
-    left: "18px",
-    zIndex: "9999",
-    animation: "heartbeat 2.5s infinite ease-in-out, fadeSlideUp 0.6s ease-out forwards"
-  });
-
-  // Button with Icon
-  const button = document.createElement("a");
-  button.href = "#";
-  button.innerHTML = "🔳";
-  Object.assign(button.style, {
-    background: "#2563eb",
-    color: "#fff",
-    padding: "10px 16px",
-    borderRadius: "12px",
-    textDecoration: "none",
-    fontSize: "14px",
-    fontWeight: "700",
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    boxShadow: "0 3px 8px rgba(0,0,0,0.25)",
-    whiteSpace: "nowrap",
-  });
-
-  // Modal Structure
-  const modal = document.createElement("div");
-  modal.id = "iframe-modal";
-  modal.innerHTML = `
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <iframe id="modal-iframe" src="" loading="lazy"></iframe>
-    </div>
-  `;
-  document.body.appendChild(modal);
-
-  // Open Iframe Content
-  button.addEventListener("click", function (e) {
-    e.preventDefault();
-    document.getElementById("modal-iframe").src =
-      "https://debeatzgh1.github.io/-/";
-    document.getElementById("iframe-modal").style.display = "block";
-  });
-
-  btnGroup.appendChild(button);
-  document.body.appendChild(btnGroup);
-
-  // Close Modal
-  document.addEventListener("click", function (e) {
-    if (e.target.classList.contains("close-btn") || e.target.id === "iframe-modal") {
-      modal.style.display = "none";
-      document.getElementById("modal-iframe").src = "";
-    }
-  });
-
-  // Open external links in new tab
-  document.getElementById("modal-iframe").addEventListener("load", function () {
-    try {
-      const links = this.contentDocument.querySelectorAll("a");
-      links.forEach(link => {
-        if (!link.href.includes("debeatzgh1.github.io")) {
-          link.setAttribute("target", "_blank");
-          link.setAttribute("rel", "noopener");
-       }
-      });
-    } catch (err) {
-      console.warn("External site - cannot rewrite links");
-    }
-  });
-
-});
-</script>
-
-<!-- Live Workspace Embed Component -->
-<div class="dbz-embed-container" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 20px auto; max-width: 900px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; background: #ffffff;">
-    
-    <!-- Control Header -->
-    <div style="background: #f8fafc; padding: 12px 20px; border-b: 1px solid #e2e8f0; display: flex; justify-content: space-between; items-center: center; flex-wrap: wrap; gap: 10px;">
-        <div style="display: flex; items-center: center; gap: 8px;">
-            <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
-            <span style="width: 10px; height: 10px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
-            <span style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
-            <span style="font-size: 13px; font-weight: 600; color: #475569; margin-left: 10px;">Workspace Viewport |Work and collaborate on Docs </span>
-        </div>
-        <div>
-            <a href="https://appdategh1.blogspot.com/2024/05/tech-business-tools-and-ideas-for.html" target="_blank" style="font-size: 12px; font-weight: 600; color: #2563eb; text-decoration: none; padding: 6px 12px; border-radius: 6px; background: #eff6ff; transition: all 0.2s;" onmouseover="this.style.background='#dbeafe'" onmouseout="this.style.background='#eff6ff'">
-                View templates & edit <span style="font-size: 10px; margin-left: 2px;">↗</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Active Sandbox Viewport -->
-    <div style="position: relative; width: 100%; height: 750px; background: #f1f5f9;">
-        <!-- CSS-Only Spinner (Hidden automatically once iframe mounts content threads) -->
-        <div id="dbz-embed-loader" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; z-index: 5;">
-            <div style="width: 40px; height: 40px; border: 3px solid #cbd5e1; border-top-color: #2563eb; border-radius: 50%; animation: dbz-spin 0.8s linear infinite;"></div>
-            <p style="margin-top: 12px; font-size: 13px; color: #64748b; font-weight: 500;">Establishing portal attachment...</p>
-        </div>
-
-        <!-- Embedded Frame Target Node -->
-        <iframe 
-            src="https://debeatzgh1.github.io/Home-/" 
-            style="width: 100%; height: 60%; border: none; opacity: 0; transition: opacity 0.3s ease;" 
-            allow="geolocation; microphone; camera; midi; encrypted-media;"
-            sandbox="allow-forms allow-modals allow-popups allow-scripts allow-same-origin allow-top-navigation-by-user-activation"
-            onload="document.getElementById('dbz-embed-loader').style.display='none'; this.style.opacity='1';">
-        </iframe>
-    </div>
-</div>
-
-<!-- Essential Animation Styles Definition -->
-<style>
-    @keyframes dbz-spin {
-        to { transform: rotate(360deg); }
-    }
-</style>
-
-
-
-
-
-
-
-
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gist Portal Launcher</title>
-    <style>
-        :root {
-            --notify-red: #ff3e3e;
-            --gist-blue: #58a6ff;
-            --glass-dark: rgba(13, 17, 23, 0.95);
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Explore the DeBeatz workspace, updates, tools, and resources.">
+  <title>DeBeatz | Workspace</title>
 
-        /* 1. FLOATING WRAPPER */
-        #notification-wrapper {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            display: flex;
-            align-items: center;
-            z-index: 9999;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8 --surface: #fff;
+      --canvas: #f5f7fb;
+      --blue: #2563eb;
+      --shadow: 0 18px 55px rgba(15, 23, 42, .12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
 
-        /* Shake Animation */
-        @keyframes bell-shake {
-            0%, 100% { transform: rotate(0); }
-            15% { transform: rotate(15deg); }
-            30% { transform: rotate(-15deg); }
-            45% { transform: rotate(10deg); }
-            60% { transform: rotate(-10deg); }
-        }
-        .shake { animation: bell-shake 0.6s ease-in-out; }
+    * { box-sizing: border-box; }
 
-        #gist-notifier {
-            width: 30px;
-            height: 30px;
-            background: var(--glass-dark);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-            order: 2;
-            position: relative;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -20%, #e8efff 0, transparent 55%),
+        var(--canvas);
+    }
 
-        /* 2. TYPEWRITER BUBBLE */
-        #notify-bubble {
-            background: white;
-            color: #0d1117;
-            padding: 12px 20px;
-            border-radius: 14px;
-            margin-right: 15px;
-            font-size: 13px;
-            font-weight: 800;
-            opacity: 0;
-            transform: translateX(20px);
-            transition: opacity 0.4s ease;
-            white-space: nowrap;
-            order: 1;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            min-width: 180px;
-        }
-        #notify-bubble.show { opacity: 1; transform: translateX(0); }
-        
-        /* Cursor effect */
-        #type-text::after {
-            content: "|";
-            animation: blink 0.7s infinite;
-            margin-left: 2px;
-            color: var(--gist-blue);
-        }
-        @keyframes blink { 50% { opacity: 0; } }
+    a { color: inherit; }
 
-        /* 3. PERMANENT LAUNCHER */
-        #hub-launcher {
-            position: fixed;
-            bottom: 25px;
-            left: 25px;
-            background: var(--glass-dark);
-            color: #fff;
-            padding: 12px 22px;
-            border-radius: 50px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            border: 1px solid rgba(255,255,255,0.1);
-            cursor: pointer;
-            display: none; 
-            z-index: 9998;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-        }
-        #hub-launcher:hover { border-color: var(--gist-blue); color: var(--gist-blue); transform: translateY(-2px); }
+    .page {
+      width: min(1080px, calc(100% - 32px));
+      margin: 48px auto 120px;
+    }
 
-        #comment-badge {
-            position: absolute;
-            top: -2px; right: -2px;
-            background: var(--notify-red);
-            padding: 4px 7px;
-            border-radius: 8px;
-            font-size: 9px;
-            color: #fff;
-            display: none;
-            font-weight: 900;
-        }
+    .hero {
+      margin: 0 0 24px;
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid rgba(226, 232, 240, .9);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow);
+    }
 
-        /* MODAL OVERLAY */
-        #gist-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.92);
-            backdrop-filter: blur(8px);
-            display: none;
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-container { width: 95%; max-width: 900px; height: 90vh; background: #0d1117; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid #30363d;}
-        iframe { width: 100%; flex-grow: 1; border: none; }
-    </style>
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .workspace {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .workspace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .workspace-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #334155;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px #dcfce7;
+    }
+
+    .template-link,
+    .fallback-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 13px;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .template-link:hover,
+    .fallback-link:hover {
+      transform: translateY(-1px);
+      background: #dbeafe;
+    }
+
+    .viewport {
+      position: relative;
+      min-height: 420px;
+      height: min(76vh, 750px);
+      background: #f1f5f9;
+    }
+
+    .workspace-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    .loader {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-content: center;
+      gap: 14px;
+      color: var(--muted);
+      background: #fff;
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto;
+      border: 3px solid #dbeafe;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .floating-nav {
+      position: fixed;
+      z-index: 20;
+      right: 16px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      width: fit-content;
+      max-width: calc(100% - 32px);
+      margin: 0 auto;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, .94);
+      box-shadow: 0 14px 40px rgba(15, 23, 42, .3);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-link,
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      color: #f8fafc;
+      background: transparent;
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-button:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .nav-button.primary { background: var(--blue); }
+    .nav-button.primary:hover { background: #1d4ed8; }
+
+    .nav-link:focus-visible,
+    .nav-button:focus-visible,
+    .template-link:focus-visible,
+    .fallback-link:focus-visible,
+    .modal-close:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(2, 6, 23, .76);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.is-open { display: flex; }
+
+    .modal-card {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 980px);
+      height: min(90vh, 820px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 20px;
+      background: #0b1220;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+      animation: modal-in .22s ease-out;
+    }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(10px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+      padding: 10px 16px 10px 20px;
+      border-bottom: 1px solid #263244;
+      color: #e2e8f0;
+      background: #111b2b;
+    }
+
+    .modal-heading {
+      margin: 0;
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .modal-close {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 10px;
+      color: #e2e8f0;
+      background: transparent;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, .1); }
+
+    .modal-frame {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border: 0;
+      background: #fff;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-top: 1px solid #263244;
+      color: #cbd5e1;
+      background: #111b2b;
+      font-size: .8rem;
+    }
+
+    .modal-footer a { color: #93c5fd; }
+
+    @media (max-width: 560px) {
+      .page { margin-top: 20px; }
+      .workspace-header { align-items: flex-start; }
+      .viewport { min-height: 360px; height: 68vh; }
+      .floating-nav {
+        right: 10px;
+        left: 10px;
+        max-width: calc(100% - 20px);
+        gap: 2px;
+        padding: 6px;
+      }
+      .nav-link,
+      .nav-button {
+        min-height: 40px;
+        padding: 9px 10px;
+        font-size: .76rem;
+      }
+      .nav-icon { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <main class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">DeBeatz digital workspace</div>
+      <h1 id="page-title">Your workspace, all in one place.</h1>
+      <p>
+        Explore the workspace and discover updates, tools, and resources.
+        Use the controls below to open a destination or view it in a new tab.
+      </p>
+    </section>
 
-    <audio id="notify-sound" src="https://debeatzgh1.github.io/posts//"></audio>
-
-    <div id="notification-wrapper">
-        <div id="notify-bubble">
-            <span id="type-text"></span>
+    <section class="workspace" aria-label="Embedded workspace">
+      <header class="workspace-header">
+        <div class="workspace-title">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Workspace view · Work and collaborate on docs</span>
         </div>
-        <div id="gist-notifier" onclick="handleEngagement()">
-            <span id="comment-badge">UPDATE</span>
-            <svg width="26" height="26" viewbox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        </div>
-    </div>
+        <a
+          class="template-link"
+          href="https://appdategh1.blogspot.com/2024/05/tech-business-tools-and-ideas-for.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View templates &amp; edit <span aria-hidden="true">↗</span>
+        </a>
+      </header>
 
-    <button id="hub-launcher" onclick="restoreFloatingButton()">
-        FAQS
+      <div class="viewport">
+        <div class="loader" id="workspace-loader" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading workspace…</span>
+        </div>
+        <iframe
+          class="workspace-frame"
+          src="https://debeatzgh1.github.io/Home-/"
+          title="DeBeatz workspace"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          onload="document.getElementById('workspace-loader').hidden = true"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <nav class="floating-nav" aria-label="Quick links">
+    <a class="nav-link" href="https://debeatzgh1.github.io/E-Hub-/" target="_blank" rel="noopener noreferrer">
+      <span class="nav-icon" aria-hidden="true">🎧</span> E-Hub
+    </a>
+    <a class="nav-link" href="https://debeatzgh1.github.io/posts/" target="_blank" rel="noopener noreferrer">
+      <span class="nav-icon" aria-hidden="true">📌</span> Feed
+    </a>
+    <a class="nav-link" href="https://msha.ke/debeatzgh" target="_blank" rel="noopener noreferrer">
+      <span class="nav-icon" aria-hidden="true">💡</span> Ideas
+    </a>
+    <button class="nav-button" type="button" data-open-modal="portfolio">
+      Portfolio
     </button>
+    <button class="nav-button primary" type="button" data-open-modal="faq">
+      FAQs
+    </button>
+  </nav>
 
-    <div id="gist-overlay">
-        <div class="modal-container">
-            <div class="modal-header" style="padding:15px 25px; color:#8b949e; display:flex; justify-content:space-between; background:#161b22; font-size: 11px; font-weight: bold; border-bottom: 1px solid #30363d;">
-                <span><i class="fab fa-github"></i> PORTAL & FAQS</span>
-                <button onclick="closeGist()" style="color:white; background:none; border:none; cursor:pointer; font-size:22px;">&times;</button>
-            </div>
-            <iframe id="gist-frame"></iframe>
-        </div>
-    </div>
+  <div
+    class="modal"
+    id="content-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-heading"
+    aria-hidden="true"
+  >
+    <section class="modal-card">
+      <header class="modal-header">
+        <h2 class="modal-heading" id="modal-heading">Loading…</h2>
+        <button class="modal-close" type="button" aria-label="Close dialog">&times;</button>
+      </header>
+      <iframe
+        class="modal-frame"
+        id="modal-frame"
+        title="Selected DeBeatz page"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+      <footer class="modal-footer">
+        <span>If the page doesn’t load here, open it in a new tab.</span>
+        <a id="modal-fallback" href="#" target="_blank" rel="noopener noreferrer">Open page ↗</a>
+      </footer>
+    </section>
+  </div>
 
-    <script>
-        const wrapper = document.getElementById('notification-wrapper');
-        const bubble = document.getElementById('notify-bubble');
-        const badge = document.getElementById('comment-badge');
-        const launcher = document.getElementById('hub-launcher');
-        const notifier = document.getElementById('gist-notifier');
-        const sound = document.getElementById('notify-sound');
-        const typeTarget = document.getElementById('type-text');
+  <script>
+    (() => {
+      const modal = document.getElementById("content-modal");
+      const frame = document.getElementById("modal-frame");
+      const heading = document.getElementById("modal-heading");
+      const fallback = document.getElementById("modal-fallback");
+      const closeButton = modal.querySelector(".modal-close");
+      let previousFocus = null;
 
-        const message = "System: New Gist comment detected...";
-
-        function typeWriter(text, i = 0) {
-            if (i < text.length) {
-                typeTarget.innerHTML += text.charAt(i);
-                setTimeout(() => typeWriter(text, i + 1), 50);
-            }
+      const destinations = {
+        portfolio: {
+          title: "DeBeatz portfolio",
+          url: "https://debeatzgh1.github.io/debeatzgh/"
+        },
+        faq: {
+          title: "Portal & FAQs",
+          url: "https://mailchi.mp/dda1a453c7bd/ai-decoder"
         }
+      };
 
-        function checkNotification() {
-            const hasSeen = localStorage.getItem('gist_final_engaged');
-            if (!hasSeen) {
-                // Initial delay before alert
-                setTimeout(() => {
-                    bubble.classList.add('show');
-                    badge.style.display = 'block';
-                    notifier.classList.add('shake');
-                    typeWriter(message);
-                    
-                    // Unlock sound on first interaction
-                    document.addEventListener('mouseover', () => { sound.play().catch(()=>{}) }, {once: true});
+      function openModal(key) {
+        const destination = destinations[key];
+        if (!destination) return;
 
-                    // Auto-hide bubble after 7s
-                    setTimeout(() => { 
-                        bubble.classList.remove('show');
-                        notifier.classList.remove('shake');
-                    }, 7000);
-                }, 2500);
-            } else {
-                wrapper.style.display = 'none';
-                launcher.style.display = 'block';
-            }
+        previousFocus = document.activeElement;
+        heading.textContent = destination.title;
+        frame.src = destination.url;
+        fallback.href = destination.url;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        frame.src = "about:blank";
+        document.body.style.overflow = "";
+        if (previousFocus) previousFocus.focus();
+      }
+
+      document.querySelectorAll("[data-open-modal]").forEach((button) => {
+        button.addEventListener("click", () => openModal(button.dataset.openModal));
+      });
+
+      closeButton.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
         }
-
-        function handleEngagement() {
-            localStorage.setItem('gist_final_engaged', 'true');
-            document.getElementById('gist-frame').src = "https://mailchi.mp/dda1a453c7bd/ai-decoder";
-            document.getElementById('gist-overlay').style.display = 'flex';
-            
-            // Vanish animation
-            wrapper.style.opacity = '0';
-            wrapper.style.transform = 'translateY(20px)';
-            setTimeout(() => {
-                wrapper.style.display = 'none';
-                launcher.style.display = 'block'; 
-            }, 500);
-        }
-
-        function restoreFloatingButton() {
-            // FIXED: Removed the accidental copy-paste HTML block and targeted the correct portfolio path
-            document.getElementById('gist-frame').src = "https://debeatzgh1.github.io/debeatzgh/";
-            document.getElementById('gist-overlay').style.display = 'flex';
-        }
-
-        function closeGist() {
-            document.getElementById('gist-overlay').style.display = 'none';
-            document.getElementById('gist-frame').src = "";
-        }
-
-        window.onload = checkNotification;
-    </script>
+      });
+    })();
+  </script>
 </body>
 </html>
