@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
     left: 0;
     top: 0;
     width: 100%;
-    height: 115%;
+    height: 60%;
     background: rgba(0,0,0,0.6);
     backdrop-filter: blur(4px);
   }
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", function () {
   Object.assign(btnGroup.style, {
     position: "fixed",
     bottom: "70px",   // 🔥 moved up from 20px
-    left: "18px",
+    right: "18px",
     zIndex: "9999",
     animation: "heartbeat 2.5s infinite ease-in-out, fadeSlideUp 0.6s ease-out forwards"
   });
@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", function () {
   Object.assign(button.style, {
     background: "#2563eb",
     color: "#fff",
-    padding: "10px 16px",
+    padding: "6px 10px",
     borderRadius: "12px",
     textDecoration: "none",
     fontSize: "14px",
