@@ -554,11 +554,11 @@
       <header class="workspace-header">
         <div class="workspace-title">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Workspace view · Work and collaborate on docs</span>
+          <span>Workspace view · Work and collaborate on projects</span>
         </div>
         <a
           class="template-link"
-          href="https://appdategh1.blogspot.com/2024/05/tech-business-tools-and-ideas-for.html"
+          href="https://debeatzgh1.github.io/MB--online-/"
           target="_blank"
           rel="noopener noreferrer"
         >
