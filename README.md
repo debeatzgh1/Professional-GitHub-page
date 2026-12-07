@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="Launch your workspace, updates, tools, and resources.">
-  <title>Showcase your project with professional html script>
+  <meta name="description" content="Explore the DeBeatz workspace, updates, tools, and resources.">
+  <title>DeBeatz | Workspace</title>
 
   <style>
     :root {
@@ -364,7 +364,7 @@
 <body>
   <main class="page">
     <section class="hero" aria-labelledby="page-title">
-      <div class="eyebrow">Urls and the digital workspace</div>
+      <div class="eyebrow">DeBeatz digital workspace</div>
       <h1 id="page-title">Your workspace, all in one place.</h1>
       <p>
         Explore the workspace and discover updates, tools, and resources.
