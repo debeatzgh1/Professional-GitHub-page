@@ -74,8 +74,8 @@ document.addEventListener("DOMContentLoaded", function () {
   btnGroup.className = "floating-btn-group";
   Object.assign(btnGroup.style, {
     position: "fixed",
-    bottom: "60px",
-    left: "30%",
+    bottom: "50px",
+    left: "20%",
     transform: "translateX(-50%)",
     display: "flex",
     gap: "10px",
